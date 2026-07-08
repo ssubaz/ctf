@@ -1,0 +1,81 @@
+  :root{
+    --overlay: rgba(10, 10, 12, 0.45);
+    --text: #ffffff;
+    --accent: #ffb347;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html, body{
+    height:100%;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background-image: url("https://raw.githubusercontent.com/ssubaz/ssubaz/refs/heads/main/caa86438d304a4413b251e5c56de8064.png"); /* <-- replace with your image filename/path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color:#222; /* fallback color while image loads or if missing */
+  }
+
+  /* dark overlay so text stays readable over any photo */
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: var(--overlay);
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:1;
+    color: var(--text);
+    padding: 1.5rem;
+    max-width: 640px;
+  }
+
+  .hero-content h1{
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight:700;
+    margin-bottom: 1rem;
+    line-height:1.15;
+  }
+
+  .hero-content p{
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+
+  .cta-btn{
+    display:inline-block;
+    background: var(--accent);
+    color:#1a1a1a;
+    font-weight:600;
+    font-size:1rem;
+    padding: 0.9rem 2.2rem;
+    border-radius: 4px;
+    text-decoration:none;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .cta-btn:hover{
+    background:#ffc46b;
+    transform: translateY(-2px);
+  }
+
+  .cta-btn:focus-visible{
+    outline: 3px solid #fff;
+    outline-offset:3px;
+  }
+
+  @media (max-width: 480px){
+    .hero-content{ padding: 1rem; }
+  }
